@@ -4,6 +4,8 @@ import fs from "node:fs";
 
 const sp = ServiceProvider({
     entityID: "saml-client",
+    authnRequestsSigned: true,
+    privateKey: fs.readFileSync(`certificates/sp-private.key`).toString(),
     assertionConsumerService: [
         {
             Binding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST",
@@ -20,7 +22,7 @@ const sp = ServiceProvider({
 
 const idp = IdentityProvider({
     entityID: "http://localhost:8080/realms/test",
-    wantAuthnRequestsSigned: false,
+    wantAuthnRequestsSigned: true,
     singleSignOnService: [
         {
             Binding: "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect",

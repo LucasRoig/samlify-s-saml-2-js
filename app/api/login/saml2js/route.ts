@@ -3,15 +3,14 @@ import fs from "node:fs";
 import { NextApiRequest, NextApiResponse } from "next";
 import { NextRequest, NextResponse } from "next/server";
 
+console.log(fs.readFileSync(`certificates/sp-private.key`).toString())
 const serviceProvider = new ServiceProvider({
     entity_id: "saml-client",
-    private_key: "",
-    certificate: "",
-    //   private_key: fs.readFileSync(`${SAML_CERTIFICATE_DIRECTORY}/key.pem`).toString(),
-    //   certificate: fs.readFileSync(`${SAML_CERTIFICATE_DIRECTORY}/cert.pem`).toString(),
+    private_key: fs.readFileSync(`certificates/sp-private.key`).toString(),
+    certificate: fs.readFileSync(`certificates/sp-public.key`).toString(),
     assert_endpoint: `http://localhost:3000`,
     allow_unencrypted_assertion: true,
-    sign_get_request: false,
+    sign_get_request: true,
     //   force_authn: SAML_FORCE_AUTHN,
 });
 
@@ -19,7 +18,7 @@ const identityProvider = new IdentityProvider({
     sso_login_url: "http://localhost:8080/realms/test/protocol/saml",
     sso_logout_url: "http://localhost:8080/realms/test/protocol/saml",
     certificates: [fs.readFileSync(`certificates/idp-cert.pem`).toString()],
-    sign_get_request: false,
+    sign_get_request: true,
     //   force_authn: SAML_FORCE_AUTHN,
 });
 
