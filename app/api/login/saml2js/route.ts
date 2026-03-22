@@ -1,6 +1,5 @@
 import { IdentityProvider, ServiceProvider } from "saml2-js";
 import fs from "node:fs";
-import { NextApiRequest, NextApiResponse } from "next";
 import { NextRequest, NextResponse } from "next/server";
 
 console.log(fs.readFileSync(`certificates/sp-private.key`).toString())
